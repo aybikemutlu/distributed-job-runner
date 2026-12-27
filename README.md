@@ -66,7 +66,7 @@ I kept the API and the worker in separate Docker containers. The API handles HTT
 
 ## What I learned
 
-This was my first serious software project. At the beginning, there were so many things I didn't know that I spent more time trying to figure out where to start than actually writing code. What helped me was picking one small goal at a time. I still remember getting my first command to run in the worker and seeing the result come back through the API. It reminded me that I can learn most of the things I want to learn, even when I have no idea where to start.
+This was my first serious software project. At the beginning, there were so many things I didn't know and I spent a lot of time trying to figure out where to start and learn the new concepts. What helped me was picking one small goal at a time. I still remember getting my first command to run in the worker and seeing the result come back through the API. It reminded me that I can learn most of the things I want to learn, even when I have no idea where to start.
 
 Building the URL table taught me something more specific about designing an API. During the backend part of my internship, I only needed to store **how many URLs** the crawler found. Later, when I started working on the frontend, I needed to show **which URLs** it found. I had the count and a summary of the run, but no list of URLs to put in the table.
 
