@@ -8,7 +8,7 @@ I built this full-stack application during my internship at S4E, after my first 
 
 The main question I worked on was how to handle a job that takes longer than a normal API request. For example, if a website takes a minute to crawl, the user should still be able to leave the page and come back to the result. I used **FastAPI**, **RabbitMQ** and a separate **Celery worker** so the API can return a run ID while the job runs in the background.
 
-[How it works](#how-it-works) · [Tech stack](#tech-stack) · [Local setup](#local-setup) · [What I learned](#what-i-learned)
+[How it works](#how-it-works) · [Tech stack](#tech-stack) · [What I learned](#what-i-learned)
 
 ## What I built
 
@@ -55,47 +55,6 @@ I kept the API and the worker in separate Docker containers. The API handles HTT
 | [API integration](frontend/src/api/) | Axios for HTTP requests, TanStack Query (React Query) for fetching and polling |
 | [Development environment](backend/compose.yaml) | Docker, Docker Compose, npm, ESLint |
 
-## Local setup
-
-This is an internship prototype for local development. The API has no authentication and can run commands in the worker container. Keep the services on an isolated development machine and only use websites you have permission to crawl.
-
-You will need Docker with Docker Compose, Node.js 22.12+ and npm. Start from the repository root.
-
-### 1. Configure the backend
-
-```bash
-cd backend
-cp -n .env.example .env
-```
-
-Open `backend/.env` and set separate values for `POSTGRES_PASSWORD` and `RABBITMQ_DEFAULT_PASS`. If you already have a local setup, keep your existing credentials. The [example file](backend/.env.example) shows the other settings.
-
-### 2. Start the backend services
-
-Use the same terminal in `backend/`.
-
-```bash
-docker compose up --build
-```
-
-Once the services are ready, check [API health](http://localhost:8000/healthz) and open the [Swagger UI](http://localhost:8000/docs) to explore the OpenAPI schema.
-
-### 3. Start the frontend
-
-Open a second terminal at the repository root.
-
-```bash
-cd frontend
-npm ci
-npm run dev
-```
-
-Open the local address printed by Vite. The [development proxy](frontend/vite.config.js) forwards requests under `/api` to FastAPI on port 8000. To create a frontend build, run `npm run build` in `frontend/`.
-
-### 4. Follow one job
-
-In the command form, enter `pwd`. The API returns a run ID and the UI opens the details page. Once the job finishes, look for the worker's working directory in `stdout` and an exit code of `0`. You can use the same run ID in Swagger UI to compare the status and result responses.
-
 ## What I learned
 
 One of the biggest lessons for me came when I started building the URL table. During the backend part of my internship, I only needed to store **how many URLs** the crawler found. Later, when I started working on the frontend, I needed to show **which URLs** it found. I had the count and a summary of the run, but no list of URLs to put in the table.
@@ -104,6 +63,7 @@ This made me realise how much a small change in the UI can affect the database d
 
 ### Current limitations and next steps
 
+- **Local use only** — The API can run commands in the worker container and has no authentication. Keep it isolated and only crawl sites you have permission to access.
 - **URL table** — The UI includes controls for server-side pagination and filtering. To make them work, I still need to store individual URLs and add a paginated API endpoint.
 - **Command output** — The results page can show the raw JSON. The formatted view expects `output`, while the API returns `stdout` and `stderr` separately.
 - **History** — The list of recent jobs is specific to the browser. A database-backed history endpoint would make it available across devices.
