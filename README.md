@@ -1,12 +1,21 @@
 # Distributed Job Runner
 
-**Software Engineering Internship at S4E · September 2025**
+**Software Engineering Internship at S4E · September 2025**  
+University of Sussex · BSc Computer Science with Artificial Intelligence
 
-*Python · FastAPI · Celery · RabbitMQ · PostgreSQL · React · Docker*
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Celery](https://img.shields.io/badge/Celery-37814A?logo=celery&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-CC4E00?logo=rabbitmq&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Docker](https://img.shields.io/badge/Docker-1675CC?logo=docker&logoColor=white)
 
-I built this full-stack application during my internship at S4E, after my first year studying Computer Science with Artificial Intelligence at the University of Sussex. It lets you submit a job from a React interface, follow its progress and check the result once it finishes.
+I built this full-stack application during my internship at S4E, just after my first year at university. You can submit a command or a web crawl from the React interface, follow its progress and come back to check the result.
 
-The main question I worked on was how to handle a job that takes longer than a normal API request. For example, if a website takes a minute to crawl, the user should still be able to leave the page and come back to the result. I used **FastAPI**, **RabbitMQ** and a separate **Celery worker** so the API can return a run ID while the job runs in the background.
+The main question I worked on was how to handle a job that takes longer than a normal API request. I used **FastAPI**, **RabbitMQ** and a separate **Celery worker** so the API can return a run ID while the job runs in the background.
+
+**Project history** · I started the project in September 2025 and worked on the [backend](https://github.com/aybikemutlu/distributed-job-runner/commit/9bdfa1d385ea4e4e2c9cbb53766d2ad68386a8a1) and [frontend](https://github.com/aybikemutlu/distributed-job-runner/commit/bfeabcd824e06a0e14b299eb4f25094c35ebb92d) in separate repositories. In December 2026, I combined them here, keeping the original commits.
 
 [How it works](#how-it-works) · [Tech stack](#tech-stack) · [What I learned](#what-i-learned)
 
@@ -71,4 +80,7 @@ This made me realise how much a small change in the UI can affect the database d
 
 ---
 
-I originally developed the [backend](https://github.com/aybikemutlu/distributed-job-runner/commit/9bdfa1d385ea4e4e2c9cbb53766d2ad68386a8a1) and [frontend](https://github.com/aybikemutlu/distributed-job-runner/commit/bfeabcd824e06a0e14b299eb4f25094c35ebb92d) in separate repositories. In December 2026, I brought them together here and kept the original Git history.
+## Author
+
+**Aybike Mutlu**  
+[GitHub](https://github.com/aybikemutlu) · [LinkedIn](https://www.linkedin.com/in/aybike-mutlu-387213245/)
