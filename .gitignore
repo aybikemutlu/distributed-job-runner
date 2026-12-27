@@ -1,0 +1,4 @@
+# Keep local environment files out of Git. Track templates only.
+.env
+.env.*
+!.env.example
